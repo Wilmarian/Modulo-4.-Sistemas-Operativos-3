@@ -1,0 +1,29 @@
+Instalar un servidor de correos
+
+sudo dnf install postfix mailx cyrus-sasl cyrus-sasl-plain cyrus-sasl-lib -y
+
+sudo postconf -e "myhostname = wilmarian20252251.com"
+sudo postconf -e "mydomain = centos"
+sudo postconf -e "inet_protocols = ipv4"
+sudo postconf -e "mynetworks = 172.20.10.3/28, 127.0.0.0/8"
+sudo postconf -e "home_mailbox = Maildir/"
+
+sudo tee -a /etc/postfix/main.cf <<EOF
+relayhost = [smtp.gmail.com]:587
+smtp_use_tls = yes
+smtp_sasl_auth_enable = yes
+smtp_sasl_security_options = noanonymous
+smtp_tls_security_level = encrypt
+smtp_sasl_password_maps = lmdb:/etc/postfix/sasl_passwd
+smtp_tls_session_cache_database = lmdb:\${data_directory}/smtp_scache
+EOF
+
+echo "[smtp.gmail.com]:587 wilmariandt@gmail.com:pjxi lbzb oonh uirs" | sudo tee /etc/postfix/sasl_passwd
+
+sudo postmap /etc/postfix/sasl_passwd
+sudo chmod 600 /etc/postfix/sasl_passwd
+mkdir -p ~/Maildir/{cur,new,tmp}
+sudo systemctl enable --now postfix
+sudo systemctl restart postfix
+
+echo "Nombre: Wilmarian Diaz 2025-2251" | mail -s "MambruSeFueALaGuerra" os3conadrian@gmail.com

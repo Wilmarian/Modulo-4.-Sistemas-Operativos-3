@@ -1,0 +1,40 @@
+
+Servidor Apache
+
+dnf install httpd
+sudo systemctl enable --now httpd
+sudo mkdir /var/www/hola
+sudo nano /var/www/hola/index.html
+<h1>Hola Mundo</h1>
+sudo nano /etc/httpd/conf.d/hola.conf
+<VirtualHost *:80>
+    DocumentRoot /var/www/hola
+    <Directory /var/www/hola>
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+
+
+
+sudo mkdir /var/www/estudiante
+sudo nano /var/www/estudiante/index.html
+<h1>ESTUDIANTE</h1>
+<h2>WILMARIAN DIAZ</h2>
+<h3>2025-2251</h3>
+<h4>SISTEMAS OPERATIVOS 3</h4>
+
+sudo nano /etc/httpd/conf.d/estudiante.conf
+Listen 8080
+<VirtualHost *:8080>
+    DocumentRoot /var/www/estudiante
+    <Directory /var/www/estudiante>
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+sudo systemctl restart httpd
+
+Esto se escribe ne el navergador
+http://192.168.157.142
+http://192.168.157.142:8080
